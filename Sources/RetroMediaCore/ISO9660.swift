@@ -123,6 +123,7 @@ public final class ISO9660Image: @unchecked Sendable {
 
     /// Reads a file in pieces (1 MB at a time), so large files don't have to fit in memory.
     public func read(_ entry: Entry, into sink: ([UInt8]) throws -> Void) throws {
+        try checkInside(entry.extent)
         for part in entry.extent.parts {
             var done: Int64 = 0
             let size = Int64(part.size)
@@ -134,7 +135,19 @@ public final class ISO9660Image: @unchecked Sendable {
         }
     }
 
+    /// Sizes on the disc are only claims: nothing can go past the end of the image.
+    private func checkInside(_ extent: Extent) throws {
+        for part in extent.parts where UInt64(part.lba) * UInt64(Self.sectorSize) + UInt64(part.size) > file.size {
+            throw MediaError.corrupt("something that goes past the end of the image")
+        }
+    }
+
+    /// The most a folder's own listing can take: about a million names.
+    static let maxListingSize: Int64 = 64 << 20
+
     private func read(_ extent: Extent) throws -> [UInt8] {
+        try checkInside(extent)
+        guard extent.size <= Self.maxListingSize else { throw MediaError.corrupt("a folder that's too big") }
         var out: [UInt8] = []
         for part in extent.parts {
             out += try file.read(at: UInt64(part.lba) * UInt64(Self.sectorSize), count: Int(part.size))
