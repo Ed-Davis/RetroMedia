@@ -8,7 +8,7 @@ The download is a prerelease build. [Project page and latest download](https://s
 
 Copy files on and off the disk images that floppy and hard disk emulators use, on a Mac. By Ed Davis.
 
-RetroMedia is for anyone with a Gotek floppy emulator (FlashFloppy or HxC) or a SCSI-to-SD adapter (ZuluSCSI, BlueSCSI, SCSI2SD…) in a vintage computer, synth or sampler. It opens their images directly, so nothing has to be mounted, and it reads CD images (`.iso`) too. It grew out of [MPC Blaster](https://github.com/Ed-Davis/MPCDisk) and [Floppy Blaster](https://github.com/Ed-Davis/FloppyBlaster), without their sampler-specific features: files keep their names, and nothing is converted.
+RetroMedia is for anyone with a Gotek floppy emulator (FlashFloppy or HxC) or a SCSI-to-SD adapter (ZuluSCSI, BlueSCSI, SCSI2SD…) in a vintage computer, synth or sampler. It opens their images directly, so nothing has to be mounted, and it reads CD images (`.iso`) too. It grew out of other tools that are no longer available, as is a free relative of Sampler Food, without its sampler-specific features: files keep their names, and nothing is converted.
 
 ## What it does
 
