@@ -1,6 +1,6 @@
 # RetroMedia
 
-[**Download the macOS DMG**](https://github.com/Ed-Davis/RetroMedia/releases/download/v1.0-build8/RetroMedia.1.0.test.dmg) · [All releases](https://github.com/Ed-Davis/RetroMedia/releases)
+[**Download the macOS DMG**](https://github.com/Ed-Davis/RetroMedia/releases/download/v1.0-build16/RetroMedia.1.0.test.dmg) · [All releases](https://github.com/Ed-Davis/RetroMedia/releases)
 
 The download is a prerelease build. [Project page and latest download](https://skootaman.uk/apps/retromedia/).
 
