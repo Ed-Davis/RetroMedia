@@ -85,7 +85,7 @@ final class ExportSafetyTests: XCTestCase {
                                      Record(name: "../ESCAPE.TXT", lba: 20, size: 5)], inner: [hello])
             let report = try export(m, conflict)
             XCTAssertEqual(report.failed.count, 1, "\(report)")
-            XCTAssertEqual(try names(in: temp).filter { !$0.hasSuffix(".iso") }, ["out", "outside"])
+            XCTAssertEqual(Set(try names(in: temp).filter { !$0.hasSuffix(".iso") }), ["out", "outside"])
         }
         XCTAssertThrowsError(try MediaTransfer.macName(""))
         XCTAssertThrowsError(try MediaTransfer.macName("."))
